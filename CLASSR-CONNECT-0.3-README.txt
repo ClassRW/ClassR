@@ -1,0 +1,24 @@
+ClassR Connect 0.3 — Group Classroom Prototype
+
+Included:
+- Multi-person mesh audio/video calls using PeerJS.
+- Live participant roster.
+- Group chat relayed through the teacher's data connection.
+- Teacher can send a microphone-mute request to a student. The student must accept it; browsers do not let a remote teacher forcibly disable another device's microphone.
+- Local microphone and camera toggles.
+
+Deploy:
+1. Extract this ZIP.
+2. Upload the contents of the ClassR folder to the same GitHub Pages repository, preserving folders and replacing the previous test page and JS.
+3. Open classroom-audio-test.html on each device over HTTPS.
+4. Teacher selects Teacher, enters CR-ABCDE and a display name, then joins first.
+5. Students select Student, enter the exact same class code and join.
+6. Allow microphone/camera permissions.
+
+Important limitations:
+- Still uses PeerJS Cloud for signaling. This does not fix PeerJS reachability issues in networks where PeerJS Cloud is blocked/unavailable.
+- Mesh sends a separate media stream to each participant. It is suitable only for small tests; bandwidth and CPU usage grow quickly. A production classroom should use an SFU.
+- Uses public Google STUN only; restrictive NAT/firewalls may require TURN.
+- Chat and roster are live-session only, not persistent.
+- Teacher microphone control is a request that the student explicitly accepts. It is not a remote force-mute.
+- This is a prototype, not a secure production classroom. Do not rely on client-side role selection for authorization.

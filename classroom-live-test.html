@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassR | آزمایش کلاس آنلاین</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0B0D10;
+            color: white;
+            font-family: Tahoma, sans-serif;
+        }
+
+        .header {
+            padding: 18px;
+            background: #15191F;
+            border-bottom: 1px solid #292F38;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .setup {
+            max-width: 500px;
+            margin: 35px auto;
+            padding: 25px;
+            background: #15191F;
+            border: 1px solid #292F38;
+            border-radius: 14px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border-radius: 8px;
+            border: 1px solid #292F38;
+            font-family: inherit;
+        }
+
+        input, select {
+            background: #1D232B;
+            color: white;
+        }
+
+        button {
+            background: #6C9EFF;
+            color: #0B0D10;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #meeting {
+            width: 100%;
+            height: 80vh;
+            display: none;
+        }
+
+        .note {
+            color: #A6ADB7;
+            font-size: 13px;
+            line-height: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h2>ClassR | کلاس آنلاین</h2>
+    </header>
+
+    <section class="setup" id="setup">
+
+        <h2>ورود به کلاس</h2>
+
+        <input
+            id="studentName"
+            placeholder="نام شما"
+            maxlength="50"
+        >
+
+        <input
+            id="classCode"
+            placeholder="کد کلاس؛ مثال CR-RVV32"
+            maxlength="30"
+        >
+
+        <select id="userRole">
+            <option value="student">دانش‌آموز</option>
+            <option value="teacher">معلم</option>
+        </select>
+
+        <button id="joinBtn">
+            ورود به کلاس
+        </button>
+
+        <p class="note">
+            برای آزمایش، معلم و دانش‌آموز باید کد یکسانی وارد کنند.
+            هنگام ورود، میکروفون و دوربین در ابتدا خاموش خواهند بود.
+        </p>
+
+    </section>
+
+    <div id="meeting"></div>
+
+    <script src="https://meet.jit.si/external_api.js"></script>
+
+    <script>
+
+        let meetingAPI = null;
+
+        document.getElementById("joinBtn").addEventListener("click", () => {
+
+            const name =
+                document.getElementById("studentName").value.trim();
+
+            const code =
+                document.getElementById("classCode").value.trim();
+
+            const role =
+                document.getElementById("userRole").value;
+
+            if (!name || !code) {
+                alert("نام و کد کلاس را وارد کنید.");
+                return;
+            }
+
+            const safeCode = code
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, "");
+
+            if (safeCode.length < 5) {
+                alert("کد کلاس معتبر نیست.");
+                return;
+            }
+
+            const roomName = "classr-" + safeCode;
+
+            document.getElementById("setup").style.display = "none";
+
+            const meeting = document.getElementById("meeting");
+
+            meeting.style.display = "block";
+
+            meetingAPI = new JitsiMeetExternalAPI("meet.jit.si", {
+
+                roomName: roomName,
+
+                parentNode: meeting,
+
+                width: "100%",
+
+                height: "100%",
+
+                lang: "fa",
+
+                userInfo: {
+                    displayName:
+                        name + (role === "teacher" ? " (معلم)" : " (دانش‌آموز)")
+                },
+
+                configOverwrite: {
+                    startWithAudioMuted: true,
+                    startWithVideoMuted: true,
+                    prejoinPageEnabled: true
+                }
+
+            });
+
+            meetingAPI.addEventListener(
+                "videoConferenceJoined",
+                () => {
+                    console.log("ClassR: Connected");
+                }
+            );
+
+        });
+
+        window.addEventListener("beforeunload", () => {
+            meetingAPI?.dispose();
+        });
+
+    </script>
+
+</body>
+</html>

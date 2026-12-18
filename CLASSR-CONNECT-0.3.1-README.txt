@@ -1,0 +1,38 @@
+ClassR Connect 0.3.1 — Group Classroom (fixed)
+
+WHAT'S INCLUDED
+- Group audio/video rooms using PeerJS and WebRTC (mesh topology).
+- Live participant list and group chat.
+- Teacher can send a microphone-mute request; the participant must explicitly accept.
+- Each participant controls their own microphone and camera.
+- Manager and admin roles can join as participants.
+- Existing dashboard links to classroom.html now open this group classroom.
+- Camera failure falls back to audio-only if microphone access is available.
+
+INSTALL ON GITHUB PAGES
+1. Extract the ZIP.
+2. Open the extracted ClassR folder.
+3. Upload the CONTENTS of ClassR into the root of your existing repository, preserving folders.
+4. Allow GitHub Pages to publish the repository as before.
+5. Open the site's classroom.html?code=CR-ABCDE&role=teacher&name=Teacher URL for the teacher, or use the dashboard join flow.
+6. The teacher joins first. Other participants enter the same code.
+
+IMPORTANT LIMITATIONS
+- GitHub Pages hosts only the static website. PeerJS Cloud remains the signaling service in this prototype; this update does not fix a network that blocks PeerJS.
+- Media is peer-to-peer mesh. Each participant sends media to every other participant, so this is for small-group testing, not a large class. A production classroom needs an SFU and a TURN service.
+- Google STUN is configured; restrictive networks may still require TURN.
+- The teacher's microphone control is a request, not a forced mute. The participant chooses whether to accept it.
+- Role selection in browser code is not secure authentication. Anyone can alter a URL or client code. Do not use this prototype for sensitive/private classes.
+- Chat and participant state exist only during the live session and are not permanently saved.
+- HTTPS is required for camera/microphone permissions (GitHub Pages provides HTTPS).
+
+FIXES IN 0.3.1
+- Fixed student chat relay loop: student messages go to teacher once; teacher relays once.
+- Fixed duplicate self entry and participant count.
+- Fixed participant leave handling and media-card cleanup.
+- Populates display name from dashboard URL parameters.
+- Adds manager/admin participant roles.
+- Adds bounded PeerJS reconnect attempts and audio-only fallback if camera access fails.
+- Corrected two case-sensitive local asset references and removed an accidental HTML file from css/ plus an obsolete README.
+
+This is a prototype. It is not a secure production conferencing system.

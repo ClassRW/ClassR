@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassR Connect 0.3 | کلاس گروهی</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d10;--card:#15191f;--line:#292f38;--text:#fff;--muted:#a6adb7;--accent:#6c9eff;--red:#d45b5b;--green:#62b887}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;padding:20px}
+main{width:min(1200px,100%);margin:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+h1{margin:0 0 8px}.sub,.hint{color:var(--muted);line-height:1.9}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.field{display:grid;gap:8px}.field label{color:var(--muted);font-size:14px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1116;color:white;font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#08111f;font:inherit;font-weight:bold;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#29313d;color:white}.danger{background:#633333;color:white}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.status{background:#0e1116;border:1px solid var(--line);padding:13px;border-radius:10px;line-height:1.8;min-height:50px}.status.ok{border-color:var(--green)}.status.bad{border-color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:18px}.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-content:start}.video-card{background:#0e1116;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.video-card h3{font-size:14px;color:var(--muted);margin:2px 0 9px}.video-card video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#050608;border-radius:8px}.video-card p{font-size:12px;color:var(--muted);margin:8px 0 2px}.chat{background:#0e1116;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;min-height:420px}.chat h2{font-size:17px;margin:4px 0 12px}.messages{flex:1;overflow:auto;max-height:430px;display:flex;flex-direction:column;gap:8px}.message{background:#1b222c;border:1px solid var(--line);border-radius:9px;padding:8px 10px;overflow-wrap:anywhere}.message small{display:block;color:var(--muted);margin-bottom:4px}.chat-form{display:flex;gap:7px;margin-top:10px}.chat-form input{min-width:0}.people{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.person{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#0e1116;border:1px solid var(--line);border-radius:9px;margin:7px 0}.person span{font-size:13px}.person button{padding:7px 10px;font-size:12px}.foot{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;color:var(--muted);font-size:12px;line-height:1.9}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.chat{min-height:300px}}@media(max-width:520px){.grid{grid-template-columns:1fr}main{padding:15px}body{padding:10px}}
+</style></head>
+<body><main>
+<h1>ClassR Connect</h1><p class="sub">نسخه ۰.۳.۱ — کلاس گروهی، چت و مدیریت درخواست میکروفون</p>
+<div class="grid">
+<div class="field"><label for="roomCode">کد مشترک کلاس</label><input id="roomCode" maxlength="20" placeholder="CR-ABCDE" autocomplete="off"></div>
+<div class="field"><label for="role">نقش</label><select id="role"><option value="student">دانش‌آموز</option><option value="teacher">معلم</option><option value="manager">مدیر</option><option value="adkian">ادمین</option><option value="admin">ادمین (سازگاری)</option></select></div>
+<div class="field"><label for="displayName">نام نمایشی</label><input id="displayName" maxlength="30" placeholder="مثلاً کیان"></div>
+</div>
+<div class="actions">
+<button id="startBtn">ورود به کلاس و فعال‌سازی رسانه</button><button id="muteBtn" class="secondary" disabled>قطع میکروفون من</button><button id="cameraBtn" class="secondary" disabled>خاموش کردن دوربین من</button><button id="leaveBtn" class="danger" disabled>خروج از کلاس</button>
+</div>
+<div id="status" class="status">معلم ابتدا وارد شود؛ سپس دانش‌آموزان با همان کد وارد شوند.</div>
+<div class="layout">
+<section><div id="videos" class="videos">
+<div class="video-card" id="localCard"><h3>تصویر شما</h3><video id="localVideo" autoplay muted playsinline></video><p id="localState">هنوز وارد کلاس نشده‌اید.</p></div>
+</div>
+<div class="people"><h2>اعضای کلاس <span id="peopleCount">۰</span></h2><div id="peopleList"></div></div></section>
+<aside class="chat"><h2>گفت‌وگوی کلاس</h2><div id="messages" class="messages"></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="500" placeholder="پیام بنویس..." autocomplete="off"><button id="chatSendBtn" type="submit" disabled>ارسال</button></form></aside>
+</div>
+<div class="foot">
+<b>نکات نسخه آزمایشی:</b><br>
+۱) این نسخه از PeerJS Cloud برای هماهنگی استفاده می‌کند؛ اگر آن سرویس در شبکه‌ای در دسترس نباشد، کلاس متصل نمی‌شود.<br>
+۲) ارتباط تصویری گروهی به‌صورت Mesh است؛ با زیادشدن اعضا مصرف اینترنت و پردازنده بالا می‌رود. برای کلاس بزرگ باید SFU اختصاصی داشته باشیم.<br>
+۳) معلم می‌تواند درخواست قطع میکروفون بفرستد؛ دانش‌آموز باید درخواست را تأیید کند. مرورگر اجازه خاموش‌کردن اجباری میکروفون دستگاه دیگر را نمی‌دهد.<br>
+۴) چت و فهرست اعضا در همین نشست زنده‌اند و ذخیره دائمی ندارند. برای دسترسی رسانه HTTPS یا localhost لازم است. نقش معلم در این نسخه آزمایشی قابل جعل است و مجوز امنیتی واقعی محسوب نمی‌شود.
+</div></main>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script><script src="js/classroom-audio-test.js"></script></body></html>

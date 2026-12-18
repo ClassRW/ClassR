@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClassR | داشبورد</title></head><body>
+<p>در حال انتقال به داشبورد...</p>
+<script>
+let session=null;try{session=JSON.parse(sessionStorage.getItem('classr_session')||'null')}catch(_){}
+if(!session||!session.role){location.replace('login.html')}else{
+ const role=String(session.role).toLowerCase();
+ const routes={student:'DashboardStudent.html',teacher:'DashboardTeacher.html',manager:'DashboardManager.html',adkian:'DashboardADkian.html',admin:'DashboardADkian.html',administrator:'DashboardADkian.html',owner:'DashboardADkian.html'};
+ location.replace(routes[role]||'login.html');
+}
+</script></body></html>
